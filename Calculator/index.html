@@ -1,0 +1,168 @@
+<html>
+<!--- creating a calculator --->
+<head>
+<title> Calculator</title>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script>
+$(document).ready(function(){
+
+});
+
+
+//addition
+var a1;
+var oldValue;
+var currentValue;
+var tempValue = '';
+var operatorValueFlag = 0;
+var numbersStr;
+var numArray;
+var sum = 0;
+var parsedInt;
+var arr;
+
+
+
+function calculatorOperations(op1,op2){
+ 
+
+}
+
+
+function addition(tempValue, currentValue){
+	
+	//store current value in a variable
+	console.log("addition value is " + operatorValueFlag);
+	console.log("current value is " + currentValue);
+	
+	if(operatorValueFlag == 0){
+		//then there is nothing to add current value with, return currentValue on DOM but since + has been pressed set operator to 1
+		operatorValueFlag = 1;
+		//set currentValue into oldValue
+		sum = currentValue;
+		console.log("current sum in addition function " + sum);
+	return sum;
+	
+	} else if(operatorValueFlag == 1){
+		
+		sum = parseInt(tempValue) + parseInt(currentValue); 
+		return sum;
+		
+		
+	}
+
+}
+
+//subtract
+function subtract(s1,s2){
+	return s1-s2;
+}
+
+//multiply
+  
+function multiply(m1, m2) {
+  return m1 * m2;
+}
+
+//divide
+function divide(d1, d2){
+return d1 / d2;
+}
+
+// Update display function
+function updateDisplay(value) {
+  console.log('updateDisplay function checking sum value ' + sum);
+  console.log("updateDisplay addition value is " + operatorValueFlag);
+  	//check current value
+	alert(currentValue);
+
+  if (value == null) {
+    // Always append '0' to the display
+	//e.g. null + 0 = currentValue  
+    currentValue = currentValue + value;
+    document.getElementById("screen").innerHTML = currentValue;
+  } else if (oldValue == null) {
+    // Store the first clicked value
+	//
+    oldValue = value;
+    currentValue = value;
+    document.getElementById("screen").innerHTML = value;
+  } else if(oldValue && currentValue !=null) {
+    // Add the new value to the display
+	
+	if(value == '+' || value == '-' || value == '*' || value == '/'){
+		
+		console.log('an operation was pressed');
+		if(value=='+' && operatorValueFlag == 0){
+			
+			//when pressed for the first time
+			//add the two numbers 
+		sum = addition(operatorValueFlag, currentValue);		
+		document.getElementById("screen").innerHTML = sum;
+		//document.getElementById("screen").innerHTML =  "" ;
+
+		
+		} else if(value == '+' && operatorValueFlag == 1){
+			
+			
+			document.getElementById("screen").innerHTML =  "" ;
+			
+			//plus button has been pressed
+			sum = addition(tempValue, currentValue);
+			document.getElementById("screen").innerHTML = sum;
+			//reset calculator
+			currentValue = ''
+			//close flag
+			operatorValueFlag = 0;
+
+		}
+			
+
+	} else if(operatorValueFlag != 1) {		
+		
+    currentValue = currentValue + value;
+	
+    document.getElementById("screen").innerHTML = currentValue;
+	
+	} else {
+		//if operation value flag is on 
+	
+	console.log('operator flag is on');
+    tempValue = tempValue + value;
+    document.getElementById("screen").innerHTML = tempValue;
+		
+		
+	}
+	
+	
+  }
+}
+
+ 
+</script>
+</head>
+
+<body>
+<h1> This is my calculator</h1>
+
+<p id="screen"></p>
+
+Buttons
+<button id = '0' onclick='updateDisplay(this.value)' value='0'>0</button>
+<button id = '1' onclick='updateDisplay(this.value)' value='1'>1</button>
+<button id = '2' onclick='updateDisplay(this.value)' value='2'>2</button>
+<button id = '3' onclick='updateDisplay(this.value)' value='3' >3</button>
+<button id = '4' onclick='updateDisplay(this.value)' value='4'>4</button>
+<button id = '5' onclick='updateDisplay(this.value)' value='5'>5</button>
+<button id = '6' onclick='updateDisplay(this.value)' value='6'>6</button>
+<button id = '7' onclick='updateDisplay(this.value)' value='7'>7</button>
+<button id = '8' onclick='updateDisplay(this.value)' value='8'>8</button>
+<button id = '9' onclick='updateDisplay(this.value)' value='9'>9</button>
+<button id ="plus" onclick='updateDisplay(this.value)' value='+'> +</button>
+<button id ="subtract" onclick='updateDisplay(this.value)' value='-'>-</button>
+<button id ="multiply" onclick='updateDisplay(this.value)' value='*'>*</button>
+<button id ="divide" onclick='updateDisplay(this.value)' value='/'>/</button>
+
+</body>
+</html>
